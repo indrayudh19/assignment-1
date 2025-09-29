@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Indian Art History Timeline Design System - Rich, Cultural Color Palette */
+
+@layer base {
+  :root {
+    /* Base colors inspired by traditional Indian art */
+    --background: 42 15% 97%; /* Warm ivory like ancient manuscripts */
+    --foreground: 30 25% 15%; /* Deep brown like ancient ink */
+
+    --card: 42 20% 96%; /* Slightly warmer card background */
+    --card-foreground: 30 25% 15%;
+
+    --popover: 42 15% 97%;
+    --popover-foreground: 30 25% 15%;
+
+    /* Saffron-inspired primary palette */
+    --primary: 30 95% 55%; /* Rich saffron orange */
+    --primary-foreground: 42 15% 97%;
+    --primary-glow: 35 100% 65%; /* Lighter saffron for glows */
+
+    /* Deep blue inspired by Rajasthani art */
+    --secondary: 220 85% 25%; /* Deep royal blue */
+    --secondary-foreground: 42 15% 97%;
+
+    /* Golden accents like temple decorations */
+    --accent: 45 90% 60%; /* Rich gold */
+    --accent-foreground: 30 25% 15%;
+
+    /* Muted earth tones */
+    --muted: 35 25% 88%; /* Warm beige */
+    --muted-foreground: 30 20% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 42 15% 97%;
+
+    --border: 35 20% 85%; /* Warm border */
+    --input: 35 20% 90%;
+    --ring: 30 95% 55%; /* Saffron ring */
+
+    /* Timeline specific colors */
+    --timeline-line: 45 90% 60%; /* Golden timeline */
+    --artifact-shadow: 30 95% 55%; /* Saffron shadow */
+    --heritage-green: 140 60% 30%; /* Indian flag green */
+    
+    /* Gradients inspired by Indian textiles */
+    --gradient-saffron: linear-gradient(135deg, hsl(30 95% 55%), hsl(35 100% 65%));
+    --gradient-royal: linear-gradient(135deg, hsl(220 85% 25%), hsl(240 70% 35%));
+    --gradient-heritage: linear-gradient(135deg, hsl(30 95% 55%), hsl(220 85% 25%), hsl(140 60% 30%));
+    --gradient-subtle: linear-gradient(180deg, hsl(42 20% 98%), hsl(42 15% 95%));
+    
+    /* Elegant shadows */
+    --shadow-artifact: 0 8px 32px hsla(30 95% 55% / 0.2);
+    --shadow-glow: 0 0 40px hsla(35 100% 65% / 0.3);
+    --shadow-elevated: 0 20px 60px hsla(30 25% 15% / 0.15);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme with rich Indian heritage colors */
+    --background: 30 15% 8%; /* Deep brown like ancient wood */
+    --foreground: 42 25% 92%;
+
+    --card: 30 20% 10%;
+    --card-foreground: 42 25% 92%;
+
+    --popover: 30 15% 8%;
+    --popover-foreground: 42 25% 92%;
+
+    --primary: 35 100% 65%; /* Bright saffron for dark mode */
+    --primary-foreground: 30 15% 8%;
+    --primary-glow: 40 100% 70%;
+
+    --secondary: 220 70% 45%; /* Brighter royal blue for dark */
+    --secondary-foreground: 42 25% 92%;
+
+    --accent: 45 85% 65%; /* Bright gold for dark mode */
+    --accent-foreground: 30 15% 8%;
+
+    --muted: 30 15% 15%;
+    --muted-foreground: 35 15% 65%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 42 25% 92%;
+
+    --border: 30 15% 18%;
+    --input: 30 15% 15%;
+    --ring: 35 100% 65%;
+
+    --timeline-line: 45 85% 65%;
+    --artifact-shadow: 35 100% 65%;
+    --heritage-green: 140 50% 45%;
+    
+    --gradient-saffron: linear-gradient(135deg, hsl(35 100% 65%), hsl(40 100% 70%));
+    --gradient-royal: linear-gradient(135deg, hsl(220 70% 45%), hsl(240 60% 55%));
+    --gradient-heritage: linear-gradient(135deg, hsl(35 100% 65%), hsl(220 70% 45%), hsl(140 50% 45%));
+    --gradient-subtle: linear-gradient(180deg, hsl(30 20% 12%), hsl(30 15% 8%));
+    
+    --shadow-artifact: 0 8px 32px hsla(35 100% 65% / 0.3);
+    --shadow-glow: 0 0 40px hsla(40 100% 70% / 0.4);
+    --shadow-elevated: 0 20px 60px hsla(30 15% 8% / 0.5);
+
+    --sidebar-background: 30 20% 10%;
+    --sidebar-foreground: 42 25% 92%;
+    --sidebar-primary: 35 100% 65%;
+    --sidebar-primary-foreground: 30 15% 8%;
+    --sidebar-accent: 30 15% 15%;
+    --sidebar-accent-foreground: 42 25% 92%;
+    --sidebar-border: 30 15% 18%;
+    --sidebar-ring: 35 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Crimson Text', 'Playfair Display', serif;
+  }
+
+  /* Timeline specific animations */
+  .artifact-hover {
+    @apply transition-all duration-300 hover:scale-105;
+    filter: drop-shadow(var(--shadow-artifact));
+  }
+
+  .artifact-hover:hover {
+    filter: drop-shadow(var(--shadow-glow));
+  }
+
+  .timeline-line {
+    background: var(--gradient-saffron);
+  }
+
+  .heritage-card {
+    background: var(--gradient-subtle);
+    border: 2px solid hsl(var(--border));
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .expand-enter {
+    @apply opacity-0 scale-95 transform;
+  }
+
+  .expand-enter-active {
+    @apply opacity-100 scale-100 transition duration-300 ease-out;
+  }
+
+  .expand-exit {
+    @apply opacity-100 scale-100;
+  }
+
+  .expand-exit-active {
+    @apply opacity-0 scale-95 transition duration-200 ease-in;
+  }
+}
+
+/* Custom scrollbar for timeline */
+.timeline-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline-container::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb {
+  background: var(--gradient-saffron);
+  border-radius: 4px;
+}
+
+.timeline-container::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
